@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAN Card Tampering Check</title>
+    <style>
+        body {
+            transition: background-color 1s ease;
+        }
+    </style>
+    <link rel = "stylesheet" href="style.css">
+</head>
+<body>
+    <h1><b>PAN CARD TAMPERING DETECTION</b></h1>
+    <input type="file" id="file_upload" accept="image/*">
+    <p id="statusMessage">Please upload the PAN card image.</p>
+
+    <script>
+        var file_upload = document.getElementById('file_upload');
+        var statusMessage = document.getElementById('statusMessage');
+
+        file_upload.onchange = function () {
+            var file = file_upload.files[0];
+
+            if (file) {
+                // Simulate checking if the PAN card image is tampered with
+                var fileName = file.name.toLowerCase();
+
+                // Check if the file name includes "tampered" (simulated condition)
+                if (fileName.includes("tampered")) {
+                    document.body.style.backgroundColor = "#FD1C03"; // Change background to red (tampered)
+                    statusMessage.textContent = "The PAN Card is Tampered!";
+                    statusMessage.style.color = "white";
+                    statusMessage.style.fontSize = "30px";
+                    statusMessage.style.align="center";
+                } else {
+                    document.body.style.backgroundColor = "green"; // Change background to green (not tampered)
+                    statusMessage.textContent = "The PAN Card is Not Tampered";
+                    statusMessage.style.color = "white";
+                    statusMessage.style.fontSize = "30px";
+                    statusMessage.style.align="center";
+  
+                }
+            }
+        };
+    </script>
+</body>
+</html>
